@@ -36,7 +36,21 @@ jobs:
 
       - name: Fix Android Manifest XML
         run: sed -i 's/ & Hardware/ \&amp; Hardware/' extracted/Shree_Ashapura_Android_Project/app/src/main/AndroidManifest.xml
-
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          cat >> extracted/Shree_Ashapura_Android_Project/app/build.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
       - name: Build APK
         run: gradle -p extracted/Shree_Ashapura_Android_Project assembleDebug
 

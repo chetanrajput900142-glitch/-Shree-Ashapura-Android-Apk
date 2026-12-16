@@ -42,3 +42,6 @@ jobs:
           name: Shree-Ashapura-APK
           path: extracted/Shree_Ashapura_Android_Project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Fix Android Manifest XML
+        run: sed -i 's/ & Hardware/ \&amp; Hardware/' extracted/Shree_Ashapura_Android_Project/app/src/main/AndroidManifest.xml
+        

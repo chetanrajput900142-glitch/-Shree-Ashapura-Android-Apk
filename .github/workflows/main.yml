@@ -30,8 +30,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Android project
-        run: unzip -q 'Shree_Ashapura_Android_Studio_Project(1).zip' -d extracted
 
       - name: Extract Android project
         run: unzip -q 'Shree_Ashapura_Android_Studio_Project(1).zip' -d extracted
@@ -48,4 +46,3 @@ jobs:
           name: Shree-Ashapura-APK
           path: extracted/Shree_Ashapura_Android_Project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-concurrency: 
